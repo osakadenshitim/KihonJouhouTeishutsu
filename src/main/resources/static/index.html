@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基本情報技術者試験クイズ (Kihon Jouhou Quiz)</title>
+    <style>
+        body.dark-mode {
+            background: linear-gradient(180deg, #23272e 0%, #181a1b 100%);
+        }
+        .dark-mode .container {
+            background: #23272e;
+            border-color: #444;
+            box-shadow: 0 8px 32px #222, 0 2px 0 #333 inset, 0 0 0 8px #181a1b inset;
+        }
+        .dark-mode h1 {
+            color: #e0e0e0;
+            background: linear-gradient(90deg, #23272e 0%, #444 100%);
+            border-bottom: 2px solid #444;
+        }
+        .dark-mode h1 span {
+            color: #aaa;
+        }
+        .dark-mode .score,
+        .dark-mode .question,
+        .dark-mode .translation,
+        .dark-mode .feedback {
+            color: #e0e0e0;
+        }
+        .dark-mode .vocab {
+            background: #181a1b;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+        .dark-mode .choice {
+            background: linear-gradient(180deg, #23272e 0%, #444 100%);
+            color: #e0e0e0;
+            border-color: #444;
+            box-shadow: 0 4px 0 #222, 0 8px 24px #333;
+        }
+        .dark-mode .choice:hover {
+            background: linear-gradient(180deg, #444 0%, #23272e 100%);
+            color: #fff;
+            box-shadow: 0 2px 0 #222, 0 8px 24px #444;
+        }
+        .dark-mode .choice:disabled {
+            background: #333;
+            color: #888;
+            border-color: #333;
+        }
+        .dark-mode .next-btn,
+        .dark-mode .menu-btn {
+            background: linear-gradient(180deg, #23272e 0%, #444 100%);
+            color: #e0e0e0;
+            border-color: #444;
+            box-shadow: 0 4px 0 #222, 0 8px 24px #333;
+        }
+        .dark-mode .next-btn:hover,
+        .dark-mode .menu-btn:hover {
+            background: linear-gradient(180deg, #444 0%, #23272e 100%);
+            color: #fff;
+            box-shadow: 0 2px 0 #222, 0 8px 24px #444;
+        }
+        .dark-mode #vocabArea {
+            background: #23272e;
+        }
+        #vocabArea {
+            max-height: 400px;
+            overflow-y: auto;
+            width: 100%;
+            margin-top: 12px;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            font-family: 'IBM Plex Mono', 'Meiryo', monospace;
+            background: linear-gradient(180deg, #e0e0e0 0%, #b0b0b0 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
+        .container {
+            max-width: 640px;
+            width: 100%;
+            min-height: 540px;
+            margin: 0 auto;
+            background: #f4f4f4;
+            border: 3px solid #b0b0b0;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px #888888, 0 2px 0 #fff inset, 0 0 0 8px #d0d0d0 inset;
+            padding: 0 32px 32px 32px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+            font-size: 2em;
+            margin: 24px 0 18px 0;
+            letter-spacing: 2px;
+            font-family: 'IBM Plex Mono', monospace;
+            background: linear-gradient(90deg, #e0e0e0 0%, #b0b0b0 100%);
+            border-bottom: 2px solid #b0b0b0;
+            border-radius: 18px;
+            padding: 12px 24px 8px 24px;
+            width: auto;
+            display: inline-block;
+            min-height: unset;
+        }
+        h1 span {
+            font-size: 0.8em;
+            color: #888;
+        }
+        .score {
+            text-align: right;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 18px;
+            font-size: 1em;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .question {
+            font-size: 1.1em;
+            margin-bottom: 14px;
+            color: #222;
+            font-weight: bold;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .translation {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 16px;
+            font-style: italic;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .vocab {
+            background: #e0e0e0;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            font-size: 0.95em;
+            color: #333;
+            border: 1px solid #b0b0b0;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .choice {
+            background: linear-gradient(180deg, #eaeaea 0%, #b0b0b0 100%);
+            border: 2px solid #888;
+            border-radius: 6px;
+            padding: 14px 12px 10px 12px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s, color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 0 #888, 0 8px 24px #bbb;
+            color: #222;
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .choice:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #888, 0 2px 8px #bbb;
+        }
+        .choice:hover {
+            background: linear-gradient(180deg, #d0d0d0 0%, #eaeaea 100%);
+            color: #444;
+            box-shadow: 0 2px 0 #888, 0 8px 24px #888;
+        }
+        .choice:disabled {
+            background: #e0e0e0;
+            color: #aaa;
+            cursor: not-allowed;
+            border: 2px solid #e0e0e0;
+            box-shadow: none;
+        }
+        .feedback {
+            margin-top: 24px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            min-height: 2em;
+            color: #222;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .next-btn {
+            margin-top: 32px;
+            padding: 12px 32px;
+            font-size: 1em;
+            border: 2px solid #888;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #eaeaea 0%, #b0b0b0 100%);
+            color: #222;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'IBM Plex Mono', monospace;
+            box-shadow: 0 4px 0 #888, 0 8px 24px #bbb;
+            transition: background 0.2s, box-shadow 0.2s, color 0.2s, transform 0.1s;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .next-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #888, 0 2px 8px #bbb;
+        }
+        .next-btn:hover {
+            background: linear-gradient(180deg, #d0d0d0 0%, #eaeaea 100%);
+            color: #444;
+            box-shadow: 0 2px 0 #888, 0 8px 24px #888;
+        }
+        /* Polished button and layout styles */
+        .menu-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px 18px;
+            font-size: 1.02em;
+            border-radius: 8px;
+            border: 2px solid #888;
+            background: linear-gradient(180deg, #ffffff 0%, #e9eef5 100%);
+            color: #222;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+            text-align: center;
+        }
+        .menu-btn:active { transform: translateY(2px); }
+        .menu-btn:hover { box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
+        .choice { display:block; width:100%; text-align:left; padding:10px 14px; margin:8px 0; border-radius:8px; border:1px solid #ccc; background:#fff; cursor:pointer; }
+        .choice:focus { outline:3px solid #88b4ff; outline-offset:2px; }
+        .choice:disabled { opacity:0.7; cursor:not-allowed; }
+    .choice.eliminated { opacity:0.6; text-decoration: line-through; background: #fdecea; color: #a94442; border-color: #f5c6cb; }
+        /* Toast */
+        #toast { position: fixed; right: 18px; bottom: 18px; background: rgba(34,34,34,0.95); color: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); display:none; z-index:9999; font-family: 'IBM Plex Mono', monospace; }
+        /* Session history table */
+        .session-table { width:100%; border-collapse: collapse; margin-top:12px; }
+        .session-table th, .session-table td { padding:8px 6px; border-bottom:1px solid #e6e6e6; font-size:0.95em; }
+    .session-actions { display:flex; gap:8px; justify-content:center; margin-top:12px; }
+    /* Progress chart wrapper to control sizing */
+    .chart-wrapper { width:100%; max-height:420px; height:320px; display:block; position:relative; }
+    .chart-wrapper canvas { width:100% !important; height:100% !important; display:block; }
+    /* Ensure menu buttons sit above canvas and remain clickable */
+    #progressGraphArea .menu-btn { position:relative; z-index:2; }
+    /* Modal */
+    .modal { position: fixed; left: 0; top: 0; right:0; bottom:0; background: rgba(0,0,0,0.45); display:none; align-items:center; justify-content:center; z-index:9998; }
+    .modal-content { background: #fff; padding:18px; border-radius:10px; width: min(720px, 94%); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+    </style>
+</head>
+<body>
+    <button id="toggleModeBtn" style="position: absolute; top: 18px; right: 32px; z-index: 10; font-family: 'IBM Plex Mono', monospace; border-radius: 6px; border: 2px solid #888; background: #e0e0e0; color: #222; padding: 8px 18px; cursor: pointer; font-weight: bold;">🌙 ダークモード</button>
+    <div class="container">
+        <h1>基本情報技術者試験クイズ<br><span style="font-size:0.7em; color:#555;">Kihon Jouhou IT Exam Quiz<br></span></h1>
+        <div id="mainMenu">
+            <button class="menu-btn" onclick="startQuiz('normal')">クイズ (Quiz: Japanese + English)</button>
+            <button class="menu-btn" onclick="showVocabMode()">語彙リスト (Vocabulary List)</button>
+            <button class="menu-btn" onclick="startVocabTest()">語彙テスト (Vocabulary Test)</button>
+            <button class="menu-btn" onclick="startQuiz('jp')">日本語のみ (Japanese Only)</button>
+            <button class="menu-btn" onclick="showUnderstandingRanking()">理解度順で復習 (Review by Understanding)</button>
+            <button class="menu-btn" onclick="startWeakestDrill()">苦手問題だけ出題 (Drill Weakest Questions)</button>
+            <button class="menu-btn" onclick="showProgressGraph()">進捗グラフを見る (Show Progress Graph)</button>
+            <button class="menu-btn" onclick="showSettings()">設定 (Settings)</button>
+            <button class="menu-btn" onclick="resetStats()" style="background:#f8d7da;color:#a94442;border-color:#a94442;">統計をリセット (Reset Stats)</button>
+        </div>
+    
+        <div id="understandingRankingArea" style="display:none;"></div>
+        <div id="weakestDrillArea" style="display:none;"></div>
+        <div id="progressGraphArea" style="display:none; text-align:center;">
+            <h2 style="color:#444; font-size:1.2em;">進捗グラフ (Progress Graph)</h2>
+            <div class="chart-wrapper">
+                <canvas id="progressChart"></canvas>
+            </div>
+            <div style="margin-top:12px;">
+                <button class="menu-btn" onclick="showMenu()" style="margin-top:0; width:220px;">メニューに戻る (Back to Menu)</button>
+            </div>
+        </div>
+        <div id="quizArea" style="display:none;">
+            <div class="score" id="score"></div>
+            <div class="question" id="question"></div>
+            <div class="translation" id="translation"></div>
+            <div class="vocab" id="vocab"></div>
+            <div class="choices" id="choices"></div>
+            <div class="feedback" id="feedback"></div>
+            <div id="timer" style="margin-top:6px; font-weight:700; color:#333;"></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">
+                <button class="next-btn" id="nextBtn" style="display:none;">次へ (Next)</button>
+                <button class="menu-btn" id="hintBtn" style="display:none;">ヒント (Hint)</button>
+                <button class="menu-btn" id="backToMenuBtn" style="margin-top:0;">メニューに戻る (Back to Menu)</button>
+            </div>
+        </div>
+        <div id="vocabArea" style="display:none;">
+            <h2 style="text-align:center; color:#444; font-size:1.2em;">語彙リスト (Vocabulary List)</h2>
+            <div id="vocabList"></div>
+            <button class="menu-btn" onclick="showMenu()" style="margin-top:18px;">メニューに戻る (Back to Menu)</button>
+        </div>
+        <div id="vocabTestArea" style="display:none;">
+            <h2 style="text-align:center; color:#444; font-size:1.2em;">語彙テスト (Vocabulary Test)</h2>
+            <div class="score" id="vocabTestScore"></div>
+            <div class="question" id="vocabTestQuestion"></div>
+            <div class="choices" id="vocabTestChoices"></div>
+            <div class="feedback" id="vocabTestFeedback"></div>
+            <button class="next-btn" id="vocabTestNextBtn" style="display:none;">次へ (Next)</button>
+            <button class="menu-btn" onclick="showMenu()" style="margin-top:18px;">メニューに戻る (Back to Menu)</button>
+        </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+    <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin:0;">設定 (Settings)</h3>
+                <button onclick="closeSettings()" class="menu-btn" style="width:auto; padding:6px 10px;">閉じる (Close)</button>
+            </div>
+            <div>
+                <label><input type="checkbox" id="timerEnabled"> クイズでタイマーを有効にする (Enable per-question timer)</label>
+            </div>
+            <div style="margin-top:8px;">
+                <label>タイマー秒数: <input id="timerSeconds" type="number" min="5" max="300" style="width:80px;" /> 秒</label>
+            </div>
+            <div style="margin-top:12px;">
+                <button class="menu-btn" onclick="exportAppData()">アプリデータをエクスポート (Export Data)</button>
+                <input id="importFile" type="file" accept="application/json" style="display:none;" onchange="importAppDataFile(event)" />
+                <button class="menu-btn" onclick="document.getElementById('importFile').click()">アプリデータをインポート (Import Data)</button>
+            </div>
+            <div class="modal-actions">
+                <button class="menu-btn" onclick="saveSettings()">保存 (Save)</button>
+                <button class="menu-btn" onclick="closeSettings()">キャンセル (Cancel)</button>
+            </div>
+        </div>
+    </div>
+    <script>
+
+        // Toast helper
+        function showToast(msg, timeout = 2400) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.style.display = 'block';
+            t.style.opacity = '1';
+            if (window._toastTimeout) clearTimeout(window._toastTimeout);
+            window._toastTimeout = setTimeout(() => {
+                t.style.transition = 'opacity 220ms ease';
+                t.style.opacity = '0';
+                setTimeout(() => t.style.display = 'none', 260);
+            }, timeout);
+        }
+
+        // --- Settings and Import/Export ---
+        const defaultSettings = { timerEnabled: false, timerSeconds: 30 };
+        function loadSettings() {
+            try {
+                const s = JSON.parse(localStorage.getItem('quizSettings') || '{}');
+                return Object.assign({}, defaultSettings, s);
+            } catch (e) { return Object.assign({}, defaultSettings); }
+        }
+        function saveSettings() {
+            const enabled = document.getElementById('timerEnabled').checked;
+            const seconds = parseInt(document.getElementById('timerSeconds').value || '30', 10);
+            const s = { timerEnabled: !!enabled, timerSeconds: Math.max(5, Math.min(300, seconds)) };
+            localStorage.setItem('quizSettings', JSON.stringify(s));
+            showToast('設定を保存しました (Settings saved)');
+            closeSettings();
+        }
+        function showSettings() {
+            const modal = document.getElementById('settingsModal');
+            const s = loadSettings();
+            document.getElementById('timerEnabled').checked = !!s.timerEnabled;
+            document.getElementById('timerSeconds').value = s.timerSeconds;
+            modal.style.display = 'flex';
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        function closeSettings() {
+            const modal = document.getElementById('settingsModal');
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function exportAppData() {
+            // export relevant keys
+            const keys = Object.keys(localStorage).filter(k => ['quizStats','quizSettings'].includes(k) || k.startsWith('quiz_'));
+            const out = {};
+            keys.forEach(k => { out[k] = localStorage.getItem(k); });
+            const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kihonjouhou-data-${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+            showToast('アプリデータをエクスポートしました (Exported app data)');
+        }
+        function importAppDataFile(e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    const obj = JSON.parse(ev.target.result);
+                    if (!confirm('インポートすると現在の設定と履歴が上書きされます。本当に続行しますか？ (Import will overwrite current data)')) return;
+                    Object.keys(obj).forEach(k => localStorage.setItem(k, obj[k]));
+                    showToast('データをインポートしました (Data imported)');
+                    location.reload();
+                } catch (err) { alert('ファイルが無効です (Invalid file)'); }
+            };
+            reader.readAsText(f, 'utf-8');
+            // clear input
+            e.target.value = null;
+        }
+
+        // Show a hint for current question (does not grade)
+        function showHint(q) {
+            if (!q) q = questions[current];
+            const feedback = document.getElementById('feedback');
+            if (!q) { feedback.textContent = 'ヒントは利用できません (No hint)'; return; }
+            // Attempt to eliminate one wrong answer (visually) instead of giving the explanation
+            const choicesDiv = document.getElementById('choices');
+            if (choicesDiv) {
+                const buttons = Array.from(choicesDiv.getElementsByClassName('choice'));
+                // find candidate indices that are not the correct one and not already disabled/eliminated
+                const candidates = [];
+                buttons.forEach((btn, idx) => {
+                    if (typeof q._correctIdx === 'number') {
+                        if (idx !== q._correctIdx && !btn.disabled && !btn.classList.contains('eliminated')) candidates.push(idx);
+                    } else {
+                        // fallback if shuffled info is missing: eliminate any not disabled
+                        if (!btn.disabled && !btn.classList.contains('eliminated')) candidates.push(idx);
+                    }
+                });
+                if (candidates.length > 0) {
+                    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+                    const btn = buttons[pick];
+                    btn.disabled = true;
+                    btn.classList.add('eliminated');
+                    // prepend marker if not already present
+                    if (!/^✖/.test(btn.textContent)) btn.textContent = '✖ ' + btn.textContent;
+                    feedback.textContent = 'ヒント: この選択肢は違います (Hint: this choice is NOT correct)';
+                    feedback.style.color = '#2c3e50';
+                    const hb = document.getElementById('hintBtn'); if (hb) hb.disabled = true;
+                    showToast('選択肢を1つ除外しました (One wrong answer eliminated)');
+                    return;
+                }
+            }
+            // Fallback: reveal a non-spoiler hint (previous behavior)
+            if (!q.explanation) { feedback.textContent = 'ヒントは利用できません (No hint)'; return; }
+            feedback.textContent = 'ヒント: ' + q.explanation;
+            feedback.style.color = '#2c3e50';
+            const hb = document.getElementById('hintBtn'); if (hb) hb.disabled = true;
+            showToast('ヒントを表示しました (Hint shown)');
+        }
+        // --- Reset Stats ---
+        function resetStats() {
+            if (confirm('本当に統計をリセットしますか？ (Are you sure you want to reset all stats?)')) {
+                localStorage.clear();
+                if (typeof questions !== 'undefined') {
+                    questions.forEach(q => { delete q._shuffledChoices; delete q._correctIdx; });
+                }
+                alert('統計をリセットしました (Stats have been reset)');
+                location.reload();
+            }
+        }
+        // Vocabulary Test Mode
+        let vocabTestList = [];
+        let vocabTestCurrent = 0;
+        let vocabTestScore = 0;
+
+        function startVocabTest() {
+            // Build vocab/meaning pairs from questions
+            const vocabPairs = [];
+            questions.forEach(q => {
+                if (q.vocab && q.translation) {
+                    // Try to extract Japanese and English from vocab string
+                    // e.g. "OSI参照モデル = OSI Reference Model, 第3層 = 3rd Layer"
+                    q.vocab.split(',').forEach(pair => {
+                        const parts = pair.split('=');
+                        if (parts.length === 2) {
+                            vocabPairs.push({
+                                jp: parts[0].trim(),
+                                en: parts[1].trim()
+                            });
+                        }
+                    });
+                }
+            });
+            // Remove duplicates
+            const seen = new Set();
+            const uniquePairs = vocabPairs.filter(v => {
+                const key = v.jp + '|' + v.en;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+            shuffle(uniquePairs);
+            vocabTestList = uniquePairs;
+            vocabTestCurrent = 0;
+            vocabTestScore = 0;
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = 'none';
+            document.getElementById('vocabTestArea').style.display = '';
+            showVocabTestQuestion();
+        }
+
+        function showVocabTestQuestion() {
+            const scoreDiv = document.getElementById('vocabTestScore');
+            scoreDiv.textContent = `正解数: ${vocabTestScore} / ${vocabTestCurrent}`;
+            const q = vocabTestList[vocabTestCurrent];
+            document.getElementById('vocabTestQuestion').textContent = q.jp;
+            // Build choices: correct + 3 random others
+            const allEn = vocabTestList.map(v => v.en);
+            const choices = [q.en];
+            while (choices.length < 4 && allEn.length > choices.length) {
+                const candidate = allEn[Math.floor(Math.random() * allEn.length)];
+                if (!choices.includes(candidate)) choices.push(candidate);
+            }
+            shuffle(choices);
+            const correctIdx = choices.indexOf(q.en);
+            const choicesDiv = document.getElementById('vocabTestChoices');
+            choicesDiv.innerHTML = '';
+            choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice';
+                btn.setAttribute('tabindex','0');
+                btn.setAttribute('role','button');
+                btn.setAttribute('aria-pressed','false');
+                btn.textContent = choice;
+                btn.onclick = () => selectVocabTestAnswer(idx, correctIdx, q.en);
+                btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } };
+                choicesDiv.appendChild(btn);
+            });
+            document.getElementById('vocabTestFeedback').textContent = '';
+            document.getElementById('vocabTestNextBtn').style.display = 'none';
+        }
+
+        function selectVocabTestAnswer(idx, correctIdx, correctText) {
+            const feedback = document.getElementById('vocabTestFeedback');
+            if (idx === correctIdx) {
+                feedback.textContent = '正解！ (Correct!)';
+                feedback.style.color = '#27ae60';
+                vocabTestScore++;
+            } else {
+                feedback.textContent = `不正解。 (Incorrect.) 正解: ${correctText}`;
+                feedback.style.color = '#c0392b';
+            }
+            Array.from(document.getElementById('vocabTestChoices').getElementsByClassName('choice')).forEach(btn => btn.disabled = true);
+            document.getElementById('vocabTestNextBtn').style.display = 'inline-block';
+        }
+
+        document.getElementById('vocabTestNextBtn').onclick = () => {
+            vocabTestCurrent++;
+            if (vocabTestCurrent < vocabTestList.length) {
+                showVocabTestQuestion();
+            } else {
+                // Restart
+                shuffle(vocabTestList);
+                vocabTestCurrent = 0;
+                vocabTestScore = 0;
+                showVocabTestQuestion();
+            }
+        };
+        // Dark/Light mode toggle
+        const toggleBtn = document.getElementById('toggleModeBtn');
+        let darkMode = false;
+        toggleBtn.onclick = function() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode', darkMode);
+            toggleBtn.textContent = darkMode ? '☀️ ライトモード' : '🌙 ダークモード';
+            toggleBtn.style.background = darkMode ? '#23272e' : '#e0e0e0';
+            toggleBtn.style.color = darkMode ? '#e0e0e0' : '#222';
+            toggleBtn.style.borderColor = darkMode ? '#444' : '#888';
+        };
+        let questions = [];
+        let current = 0;
+        let score = 0;
+        let quizMode = 'normal'; // 'normal' or 'jp'
+
+        // --- Quiz Result Tracking & Understanding Ranking ---
+        // Each question gets a unique id (by its q text hash)
+        function getQuestionId(q) {
+            // Simple hash of question text
+            let str = q.q || '';
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'qid_' + Math.abs(hash);
+        }
+
+        function loadStats() {
+            try {
+                return JSON.parse(localStorage.getItem('quizStats') || '{}');
+            } catch { return {}; }
+        }
+        function saveStats(stats) {
+            localStorage.setItem('quizStats', JSON.stringify(stats));
+        }
+        function updateStats(q, correct) {
+            const stats = loadStats();
+            const id = getQuestionId(q);
+            if (!stats[id]) stats[id] = {correct:0, wrong:0};
+            if (correct) stats[id].correct++;
+            else stats[id].wrong++;
+            saveStats(stats);
+        }
+        function getUnderstandingRanking() {
+            const stats = loadStats();
+            // Attach stats to questions
+            return questions.map(q => {
+                const id = getQuestionId(q);
+                const s = stats[id] || {correct:0, wrong:0};
+                return {q, correct: s.correct, wrong: s.wrong, total: s.correct + s.wrong};
+            }).sort((a, b) => {
+                // Sort: lowest correct rate first, then most wrong, then least total
+                const aRate = a.total ? a.correct / a.total : 0;
+                const bRate = b.total ? b.correct / b.total : 0;
+                if (aRate !== bRate) return aRate - bRate;
+                if (a.wrong !== b.wrong) return b.wrong - a.wrong;
+                return a.total - b.total;
+            });
+        }
+        function showUnderstandingRanking() {
+            // Show questions sorted by understanding
+            const ranking = getUnderstandingRanking();
+            let html = '<h2 style="text-align:center; color:#444; font-size:1.2em;">理解度順リスト (Understanding Ranking)</h2>';
+            html += '<div style="max-height:400px;overflow-y:auto;">';
+            ranking.forEach((item, idx) => {
+                html += `<div class=\"vocab\" style=\"margin-bottom:10px;\">${idx+1}. ${item.q.q}<br>` +
+                    `<span style='font-size:0.9em;color:#888;'>正解: ${item.correct} / 回答: ${item.total} (${item.total ? Math.round(100*item.correct/item.total) : 0}%)</span></div>`;
+            });
+            html += '</div>';
+            html += '<button class="menu-btn" onclick="showMenu()" style="margin-top:18px;">メニューに戻る (Back to Menu)</button>';
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = 'none';
+            document.getElementById('vocabTestArea').style.display = 'none';
+            document.getElementById('understandingRankingArea').innerHTML = html;
+            document.getElementById('understandingRankingArea').style.display = '';
+        }
+        function hideUnderstandingRanking() {
+            document.getElementById('understandingRankingArea').style.display = 'none';
+        }
+        // --- End Quiz Result Tracking ---
+
+        // --- Weakest Questions Drill ---
+        let weakestDrillList = [];
+        let weakestDrillCurrent = 0;
+        let weakestDrillScore = 0;
+        function startWeakestDrill() {
+            // Select bottom 5 or all <50% correct
+            const ranking = getUnderstandingRanking();
+            const filtered = ranking.filter(item => item.total >= 2 && (item.correct / item.total) < 0.5);
+            let drill = filtered.length > 0 ? filtered : ranking.slice(0, 5);
+            weakestDrillList = drill.map(item => item.q);
+            if (weakestDrillList.length === 0) {
+                document.getElementById('weakestDrillArea').innerHTML = '<div class="vocab">苦手な問題がありません！(No weak questions!)</div><button class="menu-btn" onclick="showMenu()" style="margin-top:18px;">メニューに戻る (Back to Menu)</button>';
+                document.getElementById('mainMenu').style.display = 'none';
+                document.getElementById('weakestDrillArea').style.display = '';
+                document.getElementById('quizArea').style.display = 'none';
+                document.getElementById('vocabArea').style.display = 'none';
+                document.getElementById('vocabTestArea').style.display = 'none';
+                document.getElementById('understandingRankingArea').style.display = 'none';
+                document.getElementById('progressGraphArea').style.display = 'none';
+                return;
+            }
+            weakestDrillCurrent = 0;
+            weakestDrillScore = 0;
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('weakestDrillArea').style.display = '';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = 'none';
+            document.getElementById('vocabTestArea').style.display = 'none';
+            document.getElementById('understandingRankingArea').style.display = 'none';
+            document.getElementById('progressGraphArea').style.display = 'none';
+            showWeakestDrillQuestion();
+        }
+        function showWeakestDrillQuestion() {
+            const q = weakestDrillList[weakestDrillCurrent];
+            let html = `<div class='score'>正解数: ${weakestDrillScore} / ${weakestDrillCurrent}</div>`;
+            html += `<div class='question'>${q.q}</div>`;
+            html += `<div class='translation'>${q.translation}</div>`;
+            html += `<div class='vocab'>語彙 (Vocabulary): ${q.vocab}</div>`;
+            html += `<div class='choices' id='weakestDrillChoices'></div>`;
+            html += `<div class='feedback' id='weakestDrillFeedback'></div>`;
+            html += `<button class='next-btn' id='weakestDrillNextBtn' style='display:none;'>次へ (Next)</button>`;
+            html += `<button class='menu-btn' onclick='showMenu()' style='margin-top:18px;'>メニューに戻る (Back to Menu)</button>`;
+            document.getElementById('weakestDrillArea').innerHTML = html;
+            // Choices
+            const choiceObjs = q.choices.map((text, idx) => ({ text, idx }));
+            for (let i = choiceObjs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [choiceObjs[i], choiceObjs[j]] = [choiceObjs[j], choiceObjs[i]];
+            }
+            const correctIdx = choiceObjs.findIndex(c => c.idx === q.answer);
+            q._shuffledChoices = choiceObjs.map(c => c.text);
+            q._correctIdx = correctIdx;
+            const choicesDiv = document.getElementById('weakestDrillChoices');
+            choiceObjs.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice';
+                btn.setAttribute('tabindex','0');
+                btn.setAttribute('role','button');
+                btn.setAttribute('aria-pressed','false');
+                btn.textContent = choice.text;
+                btn.onclick = () => selectWeakestDrillAnswer(idx);
+                btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } };
+                choicesDiv.appendChild(btn);
+            });
+            document.getElementById('weakestDrillFeedback').textContent = '';
+            document.getElementById('weakestDrillNextBtn').style.display = 'none';
+            document.getElementById('weakestDrillNextBtn').onclick = () => {
+                weakestDrillCurrent++;
+                if (weakestDrillCurrent < weakestDrillList.length) {
+                    showWeakestDrillQuestion();
+                } else {
+                    // Restart
+                    weakestDrillCurrent = 0;
+                    weakestDrillScore = 0;
+                    showWeakestDrillQuestion();
+                }
+            };
+        }
+        function selectWeakestDrillAnswer(idx) {
+            const q = weakestDrillList[weakestDrillCurrent];
+            const feedback = document.getElementById('weakestDrillFeedback');
+            const isCorrect = idx === q._correctIdx;
+            if (isCorrect) {
+                feedback.textContent = '正解！ (Correct!)';
+                feedback.style.color = '#27ae60';
+                weakestDrillScore++;
+            } else {
+                let correctText = q._shuffledChoices[q._correctIdx];
+                feedback.textContent = `不正解。 (Incorrect.) 正解: ${correctText}\n${q.explanation}`;
+                feedback.style.color = '#c0392b';
+            }
+            updateStats(q, isCorrect);
+            Array.from(document.getElementById('weakestDrillChoices').getElementsByClassName('choice')).forEach(btn => btn.disabled = true);
+            if (window._quizTimer) { clearInterval(window._quizTimer); window._quizTimer = null; }
+            const timerDiv = document.getElementById('timer'); if (timerDiv) timerDiv.textContent = '';
+            document.getElementById('weakestDrillNextBtn').style.display = 'inline-block';
+        }
+        // --- End Weakest Questions Drill ---
+
+        // --- Progress Graph ---
+        let progressChart = null;
+        function showProgressGraph() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = 'none';
+            document.getElementById('vocabTestArea').style.display = 'none';
+            document.getElementById('understandingRankingArea').style.display = 'none';
+            document.getElementById('weakestDrillArea').style.display = 'none';
+            document.getElementById('progressGraphArea').style.display = '';
+            // Prepare data
+            const ranking = getUnderstandingRanking();
+            const labels = ranking.map((item, idx) => `Q${idx+1}`);
+            const data = ranking.map(item => item.total ? Math.round(100*item.correct/item.total) : 0);
+            // Clear canvas
+            const canvas = document.getElementById('progressChart');
+            // ensure the canvas is cleared and Chart will size to the wrapper
+            if (progressChart) progressChart.destroy();
+            // create chart using the canvas element and responsive options
+            progressChart = new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '正答率 (%)',
+                        data: data,
+                        backgroundColor: data.map(v => v < 50 ? '#c0392b' : (v < 80 ? '#f1c40f' : '#27ae60')),
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+        // --- End Progress Graph ---
+
+        // Allow closing the progress graph with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const pg = document.getElementById('progressGraphArea');
+                if (pg && pg.style.display !== 'none') showMenu();
+            }
+        });
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function showMenu() {
+            document.getElementById('mainMenu').style.display = '';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = 'none';
+            document.getElementById('vocabTestArea').style.display = 'none';
+            document.getElementById('understandingRankingArea').style.display = 'none';
+            document.getElementById('weakestDrillArea').style.display = 'none';
+            document.getElementById('progressGraphArea').style.display = 'none';
+            hideUnderstandingRanking();
+        }
+
+        function startQuiz(mode) {
+            quizMode = mode;
+            shuffle(questions);
+            current = 0;
+            score = 0;
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quizArea').style.display = '';
+            document.getElementById('vocabArea').style.display = 'none';
+            showQuestion();
+        }
+
+        function showVocabMode() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('vocabArea').style.display = '';
+            renderVocabList();
+        }
+
+        function showQuestion() {
+            const q = questions[current];
+            document.getElementById('score').textContent = `正解数: ${score} / ${current}`;
+            document.getElementById('question').textContent = q.q;
+            document.getElementById('translation').style.display = (quizMode === 'normal') ? '' : 'none';
+            document.getElementById('vocab').style.display = (quizMode === 'normal') ? '' : 'none';
+            document.getElementById('translation').textContent = q.translation;
+            document.getElementById('vocab').textContent = `語彙 (Vocabulary): ${q.vocab}`;
+            const choicesDiv = document.getElementById('choices');
+            choicesDiv.innerHTML = '';
+
+            // Shuffle choices and track correct answer
+            const choiceObjs = q.choices.map((text, idx) => ({ text, idx }));
+            for (let i = choiceObjs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [choiceObjs[i], choiceObjs[j]] = [choiceObjs[j], choiceObjs[i]];
+            }
+            const correctIdx = choiceObjs.findIndex(c => c.idx === q.answer);
+            q._shuffledChoices = choiceObjs.map(c => c.text);
+            q._correctIdx = correctIdx;
+
+            choiceObjs.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice';
+                btn.setAttribute('tabindex','0');
+                btn.setAttribute('role','button');
+                btn.setAttribute('aria-pressed','false');
+                btn.textContent = choice.text;
+                btn.onclick = () => selectAnswer(idx);
+                btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } };
+                choicesDiv.appendChild(btn);
+            });
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            // Setup hint button
+            const hintBtn = document.getElementById('hintBtn');
+            hintBtn.style.display = q.explanation ? '' : 'none';
+            hintBtn.disabled = false;
+            hintBtn.onclick = () => { showHint(q); };
+            // Setup timer
+            const settings = loadSettings();
+            const timerDiv = document.getElementById('timer');
+            if (window._quizTimer) { clearInterval(window._quizTimer); window._quizTimer = null; }
+            if (settings.timerEnabled) {
+                let remaining = settings.timerSeconds;
+                timerDiv.textContent = `残り時間: ${remaining}s`;
+                window._quizTimer = setInterval(() => {
+                    remaining--;
+                    timerDiv.textContent = `残り時間: ${remaining}s`;
+                    if (remaining <= 0) {
+                        clearInterval(window._quizTimer); window._quizTimer = null;
+                        timerDiv.textContent = '時間切れ！';
+                        // treat as incorrect
+                        updateStats(q, false);
+                        Array.from(document.getElementsByClassName('choice')).forEach(btn => btn.disabled = true);
+                        document.getElementById('feedback').textContent = '時間切れ！ (Time is up) 正解を確認してください';
+                        document.getElementById('nextBtn').style.display = 'inline-block';
+                    }
+                }, 1000);
+            } else {
+                timerDiv.textContent = '';
+            }
+        }
+
+        function selectAnswer(idx) {
+            const q = questions[current];
+            const feedback = document.getElementById('feedback');
+            const isCorrect = idx === q._correctIdx;
+            if (isCorrect) {
+                feedback.textContent = quizMode === 'jp' ? '正解！' : '正解！ (Correct!)';
+                feedback.style.color = '#27ae60';
+                score++;
+            } else {
+                let correctText = q._shuffledChoices[q._correctIdx];
+                feedback.textContent = quizMode === 'jp'
+                    ? `不正解。 正解: ${correctText}`
+                    : `不正解。 (Incorrect.) 正解: ${correctText}\n${q.explanation}`;
+                feedback.style.color = '#c0392b';
+            }
+            updateStats(q, isCorrect); // Track result
+            Array.from(document.getElementsByClassName('choice')).forEach(btn => btn.disabled = true);
+            // clear timer when answered
+            if (window._quizTimer) { clearInterval(window._quizTimer); window._quizTimer = null; }
+            document.getElementById('timer').textContent = '';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        document.getElementById('nextBtn').onclick = () => {
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                shuffle(questions);
+                current = 0;
+                score = 0;
+                showQuestion();
+            }
+        };
+
+        document.getElementById('backToMenuBtn').onclick = showMenu;
+
+        function renderVocabList() {
+            // Collect unique vocab entries
+            const vocabSet = new Set();
+            questions.forEach(q => {
+                if (q.vocab) vocabSet.add(q.vocab);
+            });
+            const vocabArr = Array.from(vocabSet);
+            const vocabListDiv = document.getElementById('vocabList');
+            vocabListDiv.innerHTML = '';
+            vocabArr.forEach(v => {
+                const div = document.createElement('div');
+                div.className = 'vocab';
+                div.textContent = v;
+                vocabListDiv.appendChild(div);
+            });
+        }
+
+        // Load questions from questions.json
+        fetch('questions.json')
+            .then(response => response.json())
+            .then(data => {
+                questions = data;
+                showMenu();
+            })
+            .catch(err => {
+                document.getElementById('mainMenu').style.display = 'none';
+                document.getElementById('quizArea').style.display = '';
+                document.getElementById('question').textContent = '問題の読み込みに失敗しました (Failed to load questions)';
+            });
+        // Add menu button style
+        const style = document.createElement('style');
+        style.innerHTML = `
+        .menu-btn {
+            display: block;
+            width: 100%;
+            margin: 18px 0 0 0;
+            padding: 16px 0 12px 0;
+            font-size: 1.1em;
+            font-family: 'IBM Plex Mono', monospace;
+            background: linear-gradient(180deg, #eaeaea 0%, #b0b0b0 100%);
+            border: 2px solid #888;
+            border-radius: 6px;
+            color: #222;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #888, 0 8px 24px #bbb;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+            position: relative;
+        }
+        .menu-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #888, 0 2px 8px #bbb;
+        }
+        .menu-btn:hover {
+            background: linear-gradient(180deg, #d0d0d0 0%, #eaeaea 100%);
+            color: #444;
+            box-shadow: 0 2px 0 #888, 0 8px 24px #888;
+        }
+        #vocabList .vocab {
+            margin-bottom: 10px;
+        }
+        #vocabArea h2 {
+            margin-bottom: 18px;
+        }
+        `;
+        document.head.appendChild(style);
+    </script>
+    <!-- Chart.js CDN for progress graph (should be last) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

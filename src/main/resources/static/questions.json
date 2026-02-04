@@ -1,0 +1,684 @@
+
+[
+    {
+        "q": "OSI参照モデルの第3層は何ですか？",
+        "translation": "What is the 3rd layer of the OSI reference model?",
+        "vocab": "OSI参照モデル = OSI Reference Model, 第3層 = 3rd Layer",
+        "choices": ["ネットワーク層", "データリンク層", "トランスポート層", "アプリケーション層"],
+        "answer": 0,
+        "explanation": "第3層はネットワーク層 (Network Layer) です。"
+    },
+    {
+        "q": "SQLでデータを取得するためのコマンドはどれですか？",
+        "translation": "Which SQL command is used to retrieve data?",
+        "vocab": "取得する = to retrieve, コマンド = command",
+        "choices": ["SELECT", "INSERT", "UPDATE", "DELETE"],
+        "answer": 0,
+        "explanation": "SELECT文はデータを取得するために使います。"
+    },
+    {
+        "q": "コンピュータのメモリで一時的にデータを保存する場所は何ですか？",
+        "translation": "What is the place in computer memory for temporarily storing data?",
+        "vocab": "一時的 = temporary, 保存 = store",
+        "choices": ["RAM", "ROM", "CPU", "SSD"],
+        "answer": 0,
+        "explanation": "RAM (Random Access Memory) は一時的なデータ保存に使われます。"
+    },
+    {
+        "q": "IPアドレスの役割は何ですか？",
+        "translation": "What is the role of an IP address?",
+        "vocab": "役割 = role, IPアドレス = IP address",
+        "choices": ["ネットワーク上の機器を識別する", "データを暗号化する", "プログラムを実行する", "画像を表示する"],
+        "answer": 0,
+        "explanation": "IPアドレスはネットワーク上の機器を識別します。"
+    },
+    {
+        "q": "プログラムのバグを見つけて修正する作業は何と呼ばれますか？",
+        "translation": "What is the process of finding and fixing bugs in a program called?",
+        "vocab": "バグ = bug, 修正 = fix, 作業 = task",
+        "choices": ["デバッグ", "コンパイル", "テスト", "インストール"],
+        "answer": 0,
+        "explanation": "デバッグ (debugging) はバグを見つけて修正する作業です。"
+    },
+    {
+        "q": "情報セキュリティの3要素は何ですか？",
+        "translation": "What are the three elements of information security?",
+        "vocab": "情報セキュリティ = information security, 要素 = element",
+        "choices": ["機密性・完全性・可用性", "信頼性・速度・容量", "安全性・効率性・拡張性", "柔軟性・安定性・互換性"],
+        "answer": 0,
+        "explanation": "機密性 (Confidentiality)、完全性 (Integrity)、可用性 (Availability) が3要素です。"
+    },
+    {
+        "q": "Javaで例外を処理するために使う構文は何ですか？",
+        "translation": "What syntax is used to handle exceptions in Java?",
+        "vocab": "例外 = exception, 処理 = handle",
+        "choices": ["try-catch", "if-else", "switch-case", "for-loop"],
+        "answer": 0,
+        "explanation": "try-catch構文は例外処理に使います。"
+    },
+    {
+        "q": "TCPとUDPの違いは何ですか？",
+        "translation": "What is the difference between TCP and UDP?",
+        "vocab": "違い = difference",
+        "choices": ["TCPは信頼性が高い、UDPは高速", "TCPは高速、UDPは信頼性が高い", "両方とも同じ", "TCPは暗号化、UDPは非暗号化"],
+        "answer": 0,
+        "explanation": "TCPは信頼性が高く、UDPは高速ですが信頼性が低いです。"
+    },
+    {
+        "q": "HTMLのタグで段落を表すものはどれですか？",
+        "translation": "Which HTML tag represents a paragraph?",
+        "vocab": "段落 = paragraph, タグ = tag",
+        "choices": ["<p>", "<div>", "<span>", "<h1>"],
+        "answer": 0,
+        "explanation": "<p>タグは段落を表します。"
+    },
+    {
+        "q": "アルゴリズムの計算量を表す記号は何ですか？",
+        "translation": "What symbol is used to represent algorithm complexity?",
+        "vocab": "計算量 = computational complexity, 記号 = symbol",
+        "choices": ["O", "A", "C", "Z"],
+        "answer": 0,
+        "explanation": "O記号 (Big O notation) は計算量を表します。"
+    },
+    {
+        "q": "LANとWANの違いは何ですか？",
+        "translation": "What is the difference between LAN and WAN?",
+        "vocab": "LAN = Local Area Network, WAN = Wide Area Network, 違い = difference",
+        "choices": ["LANは狭い範囲、WANは広い範囲", "LANは広い範囲、WANは狭い範囲", "両方とも同じ", "LANは無線、WANは有線"],
+        "answer": 0,
+        "explanation": "LANは限られた範囲、WANは広い範囲を接続します。"
+    },
+    {
+        "q": "プログラムで繰り返し処理を行うための構文は何ですか？",
+        "translation": "What syntax is used for repeating processes in a program?",
+        "vocab": "繰り返し = repeat, 処理 = process, 構文 = syntax",
+        "choices": ["for文", "if文", "switch文", "try文"],
+        "answer": 0,
+        "explanation": "for文 (for loop) は繰り返し処理に使います。"
+    },
+    {
+        "q": "HTTPのステータスコード200は何を意味しますか？",
+        "translation": "What does HTTP status code 200 mean?",
+        "vocab": "ステータスコード = status code, 意味 = meaning",
+        "choices": ["成功", "エラー", "リダイレクト", "認証失敗"],
+        "answer": 0,
+        "explanation": "200はリクエストが成功したことを示します。"
+    },
+    {
+        "q": "データベースで重複しない値を持つ列は何と呼ばれますか？",
+        "translation": "What is a column with unique values in a database called?",
+        "vocab": "重複しない = unique, 列 = column",
+        "choices": ["主キー", "外部キー", "インデックス", "ビュー"],
+        "answer": 0,
+        "explanation": "主キー (Primary Key) は重複しない値を持ちます。"
+    },
+    {
+        "q": "アルゴリズムの探索方法で、全ての可能性を試す方法は何ですか？",
+        "translation": "What is the search method that tries all possibilities in an algorithm?",
+        "vocab": "探索方法 = search method, 可能性 = possibility",
+        "choices": ["全探索", "二分探索", "深さ優先探索", "幅優先探索"],
+        "answer": 0,
+        "explanation": "全探索 (brute-force search) は全ての可能性を試します。"
+    },
+    {
+        "q": "JavaScriptでWebページの内容を変更するために使うAPIは何ですか？",
+        "translation": "What API is used to change the content of a web page in JavaScript?",
+        "vocab": "内容 = content, 変更 = change, API = API",
+        "choices": ["DOM", "JSON", "REST", "SQL"],
+        "answer": 0,
+        "explanation": "DOM (Document Object Model) はWebページの内容を操作します。"
+    },
+    {
+        "q": "IPアドレスのバージョンで、現在主流のものはどれですか？",
+        "translation": "Which version of IP address is mainstream now?",
+        "vocab": "バージョン = version, 主流 = mainstream",
+        "choices": ["IPv4", "IPv3", "IPv2", "IPv1"],
+        "answer": 0,
+        "explanation": "IPv4が現在主流です。"
+    },
+    {
+        "q": "情報を暗号化する目的は何ですか？",
+        "translation": "What is the purpose of encrypting information?",
+        "vocab": "暗号化 = encryption, 目的 = purpose",
+        "choices": ["情報の保護", "情報の削除", "情報の圧縮", "情報の複製"],
+        "answer": 0,
+        "explanation": "暗号化は情報の保護のために行います。"
+    },
+    {
+        "q": "CPUの役割は何ですか？",
+        "translation": "What is the role of the CPU?",
+        "vocab": "役割 = role, CPU = CPU",
+        "choices": ["計算と制御", "記憶と保存", "通信と転送", "表示と印刷"],
+        "answer": 0,
+        "explanation": "CPUは計算と制御を担当します。"
+    },
+    {
+        "q": "プログラムの実行順序を制御するために使う構文は何ですか？",
+        "translation": "What syntax is used to control the execution order of a program?",
+        "vocab": "実行順序 = execution order, 制御 = control",
+        "choices": ["if文", "for文", "switch文", "try文"],
+        "answer": 0,
+        "explanation": "if文 (if statement) は条件によって実行順序を制御します。"
+    },
+    {
+        "q": "プログラムのソースコードを機械語に変換するソフトウェアは何ですか？",
+        "translation": "What software converts source code to machine code?",
+        "vocab": "ソースコード = source code, 機械語 = machine code, 変換 = convert",
+        "choices": ["コンパイラ", "エディタ", "ブラウザ", "デバッガ"],
+        "answer": 0,
+        "explanation": "コンパイラ (compiler) はソースコードを機械語に変換します。"
+    },
+    {
+        "q": "ネットワークでデータを送信する単位は何ですか？",
+        "translation": "What is the unit for sending data in a network?",
+        "vocab": "送信 = send, 単位 = unit",
+        "choices": ["パケット", "フレーム", "ビット", "バイト"],
+        "answer": 0,
+        "explanation": "パケット (packet) はネットワークでデータを送信する単位です。"
+    },
+    {
+        "q": "データベースで複数の表を関連付けるために使うキーは何ですか？",
+        "translation": "What key is used to relate multiple tables in a database?",
+        "vocab": "表 = table, 関連付ける = relate",
+        "choices": ["外部キー", "主キー", "インデックス", "ビュー"],
+        "answer": 0,
+        "explanation": "外部キー (foreign key) は複数の表を関連付けます。"
+    },
+    {
+        "q": "Webページの見た目を指定する言語は何ですか？",
+        "translation": "What language specifies the appearance of a web page?",
+        "vocab": "見た目 = appearance, 指定 = specify",
+        "choices": ["CSS", "HTML", "JavaScript", "SQL"],
+        "answer": 0,
+        "explanation": "CSS (Cascading Style Sheets) はWebページの見た目を指定します。"
+    },
+    {
+        "q": "情報システムの開発工程で最初に行う作業は何ですか？",
+        "translation": "What is the first step in the development process of an information system?",
+        "vocab": "開発工程 = development process, 最初 = first, 作業 = task",
+        "choices": ["要件定義", "設計", "実装", "テスト"],
+        "answer": 0,
+        "explanation": "要件定義 (requirements definition) が最初の作業です。"
+    },
+    {
+        "q": "プログラムの処理速度を向上させるための技術は何ですか？",
+        "translation": "What technology improves the processing speed of a program?",
+        "vocab": "処理速度 = processing speed, 向上 = improve",
+        "choices": ["キャッシュ", "バッファ", "デバッグ", "コンパイル"],
+        "answer": 0,
+        "explanation": "キャッシュ (cache) は処理速度を向上させます。"
+    },
+    {
+        "q": "IT分野でよく使われる略語「AI」は何の略ですか？",
+        "translation": "What does the abbreviation 'AI' commonly used in IT stand for?",
+        "vocab": "略語 = abbreviation, IT分野 = IT field",
+        "choices": ["人工知能", "自動化", "情報分析", "高速演算"],
+        "answer": 0,
+        "explanation": "AIは人工知能 (Artificial Intelligence) の略です。"
+    },
+    {
+        "q": "プログラムの誤りを検出するための作業は何ですか？",
+        "translation": "What is the task for detecting errors in a program?",
+        "vocab": "誤り = error, 検出 = detect",
+        "choices": ["テスト", "設計", "実装", "運用"],
+        "answer": 0,
+        "explanation": "テスト (testing) はプログラムの誤りを検出します。"
+    },
+    {
+        "q": "コンピュータの記憶装置で、電源を切ってもデータが消えないものは何ですか？",
+        "translation": "Which computer storage device retains data even when powered off?",
+        "vocab": "記憶装置 = storage device, 電源 = power, 消えない = not disappear",
+        "choices": ["SSD", "RAM", "キャッシュ", "バッファ"],
+        "answer": 0,
+        "explanation": "SSD (Solid State Drive) は電源を切ってもデータが消えません。"
+    },
+    {
+        "q": "ネットワークで複数の機器を接続する装置は何ですか？",
+        "translation": "What device connects multiple devices in a network?",
+        "vocab": "接続 = connect, 装置 = device",
+        "choices": ["ルーター", "プリンター", "モニター", "スキャナー"],
+        "answer": 0,
+        "explanation": "ルーター (router) は複数の機器を接続します。"
+    },
+    {
+        "q": "ソフトウェア開発におけるウォーターフォールモデルの特徴はどれですか？",
+        "translation": "What is a characteristic of the waterfall model in software development?",
+        "vocab": "特徴 = characteristic, ウォーターフォールモデル = waterfall model",
+        "choices": ["各工程が順番に進む", "全て同時に進む", "反復的に進む", "顧客が直接開発する"],
+        "answer": 0,
+        "explanation": "ウォーターフォールモデルは各工程が順番に進みます。"
+    },
+    {
+        "q": "IPv6アドレスの長さは何ビットですか？",
+        "translation": "How many bits is an IPv6 address?",
+        "vocab": "長さ = length, アドレス = address",
+        "choices": ["128ビット", "32ビット", "64ビット", "256ビット"],
+        "answer": 0,
+        "explanation": "IPv6アドレスは128ビットです。"
+    },
+    {
+        "q": "情報セキュリティでマルウェアに該当しないものはどれですか？",
+        "translation": "Which of the following is NOT malware in information security?",
+        "vocab": "該当しない = not applicable, マルウェア = malware",
+        "choices": ["ファイアウォール", "ウイルス", "ワーム", "トロイの木馬"],
+        "answer": 0,
+        "explanation": "ファイアウォールはマルウェアではありません。"
+    },
+    {
+        "q": "データベースの正規化の目的は何ですか？",
+        "translation": "What is the purpose of database normalization?",
+        "vocab": "正規化 = normalization, 目的 = purpose",
+        "choices": ["データの冗長性を減らす", "データを暗号化する", "データを圧縮する", "データを削除する"],
+        "answer": 0,
+        "explanation": "正規化はデータの冗長性を減らすために行います。"
+    },
+    {
+        "q": "OSI参照モデルの第7層は何ですか？",
+        "translation": "What is the 7th layer of the OSI reference model?",
+        "vocab": "第7層 = 7th layer, OSI参照モデル = OSI reference model",
+        "choices": ["アプリケーション層", "ネットワーク層", "トランスポート層", "データリンク層"],
+        "answer": 0,
+        "explanation": "第7層はアプリケーション層です。"
+    },
+    {
+        "q": "プロジェクト管理で使われるガントチャートの用途は何ですか？",
+        "translation": "What is the purpose of a Gantt chart in project management?",
+        "vocab": "用途 = purpose, ガントチャート = Gantt chart, プロジェクト管理 = project management",
+        "choices": ["作業の進捗を可視化する", "コストを計算する", "品質を評価する", "リスクを分析する"],
+        "answer": 0,
+        "explanation": "ガントチャートは作業の進捗を可視化します。"
+    },
+    {
+        "q": "プログラムで例外が発生したときに使う構文はどれですか？",
+        "translation": "Which syntax is used when an exception occurs in a program?",
+        "vocab": "例外 = exception, 発生 = occur, 構文 = syntax",
+        "choices": ["try-catch", "for-loop", "switch-case", "if-else"],
+        "answer": 0,
+        "explanation": "try-catch構文は例外処理に使います。"
+    },
+    {
+        "q": "CPUのクロック周波数が高いと、どのような効果がありますか？",
+        "translation": "What is the effect of a higher CPU clock frequency?",
+        "vocab": "クロック周波数 = clock frequency, 効果 = effect",
+        "choices": ["処理速度が速くなる", "消費電力が減る", "メモリ容量が増える", "画面が大きくなる"],
+        "answer": 0,
+        "explanation": "クロック周波数が高いと処理速度が速くなります。"
+    },
+    {
+        "q": "ITサービスマネジメントでSLAは何の略ですか？",
+        "translation": "What does SLA stand for in IT service management?",
+        "vocab": "略 = abbreviation, ITサービスマネジメント = IT service management",
+        "choices": ["Service Level Agreement", "System License Agreement", "Software License Agreement", "Service License Agreement"],
+        "answer": 0,
+        "explanation": "SLAはService Level Agreementの略です。"
+    },
+    {
+        "q": "情報システムの運用でバックアップの目的は何ですか？",
+        "translation": "What is the purpose of backups in information system operation?",
+        "vocab": "運用 = operation, バックアップ = backup, 目的 = purpose",
+        "choices": ["データの消失に備える", "データを圧縮する", "データを暗号化する", "データを共有する"],
+        "answer": 0,
+        "explanation": "バックアップはデータの消失に備えるために行います。"
+    },
+    {
+        "q": "システム開発におけるアジャイル開発の特徴はどれですか？",
+        "translation": "What is a characteristic of agile development in system development?",
+        "vocab": "特徴 = characteristic, アジャイル開発 = agile development",
+        "choices": ["反復的に開発する", "全ての工程を一度に行う", "設計を省略する", "テストを行わない"],
+        "answer": 0,
+        "explanation": "アジャイル開発は反復的に開発を進めます。"
+    },
+    {
+        "q": "データベースのトランザクションでACID特性のAは何を意味しますか？",
+        "translation": "What does the 'A' in the ACID properties of a database transaction stand for?",
+        "vocab": "トランザクション = transaction, ACID特性 = ACID properties",
+        "choices": ["Atomicity", "Availability", "Accessibility", "Adaptability"],
+        "answer": 0,
+        "explanation": "AはAtomicity（原子性）を意味します。"
+    },
+    {
+        "q": "ネットワークで使われるプロトコルのうち、Webページの閲覧に使われるものはどれですか？",
+        "translation": "Which protocol is used for viewing web pages on a network?",
+        "vocab": "プロトコル = protocol, 閲覧 = viewing",
+        "choices": ["HTTP", "FTP", "SMTP", "SSH"],
+        "answer": 0,
+        "explanation": "HTTPはWebページの閲覧に使われます。"
+    },
+    {
+        "q": "情報セキュリティでパスワードの強度を高める方法はどれですか？",
+        "translation": "Which method increases password strength in information security?",
+        "vocab": "強度 = strength, パスワード = password",
+        "choices": ["英数字や記号を混ぜる", "短くする", "誕生日を使う", "同じパスワードを使い回す"],
+        "answer": 0,
+        "explanation": "英数字や記号を混ぜることで強度が高まります。"
+    },
+    {
+        "q": "プログラムのバージョン管理に使われるツールはどれですか？",
+        "translation": "Which tool is used for version control of programs?",
+        "vocab": "バージョン管理 = version control, ツール = tool",
+        "choices": ["Git", "Excel", "PowerPoint", "Paint"],
+        "answer": 0,
+        "explanation": "Gitはバージョン管理に使われる代表的なツールです。"
+    },
+    {
+        "q": "OSI参照モデルの第2層は何ですか？",
+        "translation": "What is the 2nd layer of the OSI reference model?",
+        "vocab": "第2層 = 2nd layer, OSI参照モデル = OSI reference model",
+        "choices": ["データリンク層", "ネットワーク層", "トランスポート層", "アプリケーション層"],
+        "answer": 0,
+        "explanation": "第2層はデータリンク層です。"
+    },
+    {
+        "q": "ソフトウェアのライセンス形態で、無償で利用できるものはどれですか？",
+        "translation": "Which software license type allows free use?",
+        "vocab": "ライセンス形態 = license type, 無償 = free of charge",
+        "choices": ["フリーソフトウェア", "シェアウェア", "プロプライエタリ", "サブスクリプション"],
+        "answer": 0,
+        "explanation": "フリーソフトウェアは無償で利用できます。"
+    },
+    {
+        "q": "プロジェクト管理でクリティカルパスとは何ですか？",
+        "translation": "What is the critical path in project management?",
+        "vocab": "クリティカルパス = critical path, プロジェクト管理 = project management",
+        "choices": ["最長の作業経路", "最短の作業経路", "最も安い経路", "最も安全な経路"],
+        "answer": 0,
+        "explanation": "クリティカルパスは最長の作業経路です。"
+    },
+    {
+        "q": "データベースでデータの重複を防ぐために使う制約はどれですか？",
+        "translation": "Which constraint is used to prevent duplicate data in a database?",
+        "vocab": "重複 = duplicate, 制約 = constraint",
+        "choices": ["ユニーク制約", "外部キー制約", "チェック制約", "デフォルト制約"],
+        "answer": 0,
+        "explanation": "ユニーク制約は重複を防ぎます。"
+    },
+    {
+        "q": "ネットワークでIPアドレスを自動的に割り当てるプロトコルはどれですか？",
+        "translation": "Which protocol automatically assigns IP addresses on a network?",
+        "vocab": "自動的 = automatically, 割り当てる = assign",
+        "choices": ["DHCP", "DNS", "HTTP", "FTP"],
+        "answer": 0,
+        "explanation": "DHCPはIPアドレスを自動的に割り当てます。"
+    },
+    {
+        "q": "プログラムの実行結果が毎回異なる原因として考えられるものはどれですか？",
+        "translation": "What could cause a program's output to differ each time it runs?",
+        "vocab": "実行結果 = output, 異なる = differ, 原因 = cause",
+        "choices": ["乱数を使っている", "同じ入力を使っている", "定数だけを使っている", "エラーが全くない"],
+        "answer": 0,
+        "explanation": "乱数(random numbers)を使うと実行結果が毎回異なります。"
+    },
+    {
+        "q": "ITサービスでSaaSの特徴はどれですか？",
+        "translation": "What is a characteristic of SaaS in IT services?",
+        "vocab": "特徴 = characteristic, SaaS = Software as a Service",
+        "choices": ["インターネット経由で利用する", "自分でサーバーを管理する", "ソフトを購入してインストールする", "ハードウェアを提供する"],
+        "answer": 0,
+        "explanation": "SaaSはインターネット経由で利用します。"
+    },
+    {
+        "q": "情報セキュリティでフィッシング攻撃の目的は何ですか？",
+        "translation": "What is the purpose of a phishing attack in information security?",
+        "vocab": "フィッシング攻撃 = phishing attack, 目的 = purpose",
+        "choices": ["個人情報を盗む", "ウイルスを除去する", "パスワードを強化する", "通信速度を上げる"],
+        "answer": 0,
+        "explanation": "フィッシング攻撃は個人情報を盗むことが目的です。"
+    },
+    {
+        "q": "データベースで検索速度を向上させるために使うものはどれですか？",
+        "translation": "What is used to improve search speed in a database?",
+        "vocab": "検索速度 = search speed, 向上 = improve",
+        "choices": ["インデックス", "ビュー", "トリガー", "ストアドプロシージャ"],
+        "answer": 0,
+        "explanation": "インデックス(index)は検索速度を向上させます。"
+    },
+    {
+        "q": "ネットワークでデータの衝突を検出する方式はどれですか？",
+        "translation": "Which method detects data collisions in a network?",
+        "vocab": "衝突 = collision, 検出 = detect",
+        "choices": ["CSMA/CD", "PPP", "SLIP", "ARP"],
+        "answer": 0,
+        "explanation": "CSMA/CDはイーサネットで衝突を検出します。"
+    },
+    {
+        "q": "ソフトウェアのバグを修正する作業は何と呼ばれますか？",
+        "translation": "What is the process of fixing software bugs called?",
+        "vocab": "バグ = bug, 修正 = fix",
+        "choices": ["デバッグ", "コンパイル", "テスト", "設計"],
+        "answer": 0,
+        "explanation": "デバッグ(debugging)はバグを修正する作業です。"
+    },
+    {
+        "q": "プロジェクト管理でWBSは何の略ですか？",
+        "translation": "What does WBS stand for in project management?",
+        "vocab": "略 = abbreviation, WBS = Work Breakdown Structure",
+        "choices": ["Work Breakdown Structure", "Web Basic Service", "Wide Band System", "Workflow Base System"],
+        "answer": 0,
+        "explanation": "WBSはWork Breakdown Structureの略です。"
+    },
+    {
+        "q": "ネットワークで使われるポート番号80は何のプロトコルに使われますか？",
+        "translation": "Port number 80 is used for which protocol in networking?",
+        "vocab": "ポート番号 = port number, プロトコル = protocol",
+        "choices": ["HTTP", "FTP", "SMTP", "SSH"],
+        "answer": 0,
+        "explanation": "ポート番号80はHTTPに使われます。"
+    },
+    {
+        "q": "データベースで複数の表を結合する操作は何と呼ばれますか？",
+        "translation": "What is the operation of combining multiple tables in a database called?",
+        "vocab": "結合 = join, 複数 = multiple, 表 = table",
+        "choices": ["ジョイン", "セレクト", "インサート", "アップデート"],
+        "answer": 0,
+        "explanation": "複数の表を結合する操作はジョイン(join)です。"
+    },
+    {
+        "q": "ITサービスでIaaSの特徴はどれですか？",
+        "translation": "What is a characteristic of IaaS in IT services?",
+        "vocab": "特徴 = characteristic, IaaS = Infrastructure as a Service",
+        "choices": ["仮想サーバーなどのインフラを提供する", "アプリケーションを提供する", "ソフトウェアを販売する", "ネットワーク機器を販売する"],
+        "answer": 0,
+        "explanation": "IaaSは仮想サーバーなどのインフラを提供します。"
+    },
+    {
+        "q": "ソフトウェア開発でテスト工程の目的は何ですか？",
+        "translation": "What is the purpose of the testing phase in software development?",
+        "vocab": "テスト工程 = testing phase, 目的 = purpose",
+        "choices": ["バグや不具合を発見する", "設計を行う", "要件を定義する", "運用を開始する"],
+        "answer": 0,
+        "explanation": "テスト工程はバグや不具合を発見するために行います。"
+    },
+    {
+        "q": "ネットワークで使われるDNSの役割は何ですか？",
+        "translation": "What is the role of DNS in networking?",
+        "vocab": "役割 = role, DNS = Domain Name System",
+        "choices": ["ドメイン名とIPアドレスを対応させる", "データを暗号化する", "通信速度を上げる", "ウイルスを検出する"],
+        "answer": 0,
+        "explanation": "DNSはドメイン名とIPアドレスを対応させます。"
+    },
+    {
+        "q": "情報セキュリティで多要素認証の例はどれですか？",
+        "translation": "Which is an example of multi-factor authentication in information security?",
+        "vocab": "多要素認証 = multi-factor authentication, 例 = example",
+        "choices": ["パスワードと指紋認証を組み合わせる", "パスワードだけを使う", "指紋認証だけを使う", "ユーザー名だけを使う"],
+        "answer": 0,
+        "explanation": "多要素認証は複数の認証方法を組み合わせます。"
+    },
+    {
+        "q": "データベースで主キーの役割は何ですか？",
+        "translation": "What is the role of a primary key in a database?",
+        "vocab": "主キー = primary key, 役割 = role",
+        "choices": ["各行を一意に識別する", "データを暗号化する", "データを圧縮する", "データを削除する"],
+        "answer": 0,
+        "explanation": "主キーは各行を一意に識別します。"
+    },
+    {
+        "q": "ネットワークで使われるMACアドレスは何を識別しますか？",
+        "translation": "What does a MAC address identify in networking?",
+        "vocab": "MACアドレス = MAC address, 識別 = identify",
+        "choices": ["ネットワーク機器", "ユーザー", "IPアドレス", "プロトコル"],
+        "answer": 0,
+        "explanation": "MACアドレスはネットワーク機器を識別します。"
+    },
+    {
+        "q": "ソフトウェアのバージョン番号で1.2.3の「2」は何を表しますか？",
+        "translation": "In the software version number 1.2.3, what does the '2' represent?",
+        "vocab": "バージョン番号 = version number, 表す = represent",
+        "choices": ["マイナーバージョン", "メジャーバージョン", "パッチバージョン", "リリース番号"],
+        "answer": 0,
+        "explanation": "2はマイナーバージョン(minor version)です。"
+    },
+    {
+        "q": "プロジェクト管理でリスク管理の目的は何ですか？",
+        "translation": "What is the purpose of risk management in project management?",
+        "vocab": "リスク管理 = risk management, 目的 = purpose",
+        "choices": ["問題の発生を未然に防ぐ", "コストを増やす", "納期を遅らせる", "品質を下げる"],
+        "answer": 0,
+        "explanation": "リスク管理は問題の発生を未然に防ぐために行います。"
+    },
+    {
+        "q": "データベースでNULL値の意味は何ですか？",
+        "translation": "What does a NULL value mean in a database?",
+        "vocab": "NULL値 = NULL value, 意味 = meaning",
+        "choices": ["値が存在しない", "0である", "空文字である", "重複している"],
+        "answer": 0,
+        "explanation": "NULL値は値が存在しないことを意味します。"
+    },
+    {
+        "q": "ネットワークで使われるVPNの目的は何ですか？",
+        "translation": "What is the purpose of a VPN in networking?",
+        "vocab": "VPN = Virtual Private Network, 目的 = purpose",
+        "choices": ["安全な通信を実現する", "通信速度を上げる", "IPアドレスを増やす", "データを圧縮する"],
+        "answer": 0,
+        "explanation": "VPNは安全な通信を実現します。"
+    },
+    {
+        "q": "ソフトウェア開発でリファクタリングの目的は何ですか？",
+        "translation": "What is the purpose of refactoring in software development?",
+        "vocab": "リファクタリング = refactoring, 目的 = purpose",
+        "choices": ["コードの可読性や保守性を高める", "新機能を追加する", "バグを修正する", "テストを省略する"],
+        "answer": 0,
+		"explanation": "リファクタリングはコードの可読性や保守性を高めます。"
+    },
+    {
+        "q": "システム開発におけるウォーターフォールモデルの特徴はどれですか？",
+        "translation": "Which is a characteristic of the Waterfall model in system development?",
+        "vocab": "ウォーターフォールモデル = Waterfall model, 特徴 = characteristic",
+        "choices": ["各工程を順番に進める", "反復的に開発する", "利用者と頻繁に確認する", "プロトタイプを多用する"],
+        "answer": 0,
+        "explanation": "ウォーターフォールモデルは各工程を順番に進める開発手法です。"
+    },
+    {
+        "q": "DRAMと比較したSRAMの特徴はどれですか？",
+        "translation": "Which is a characteristic of SRAM compared to DRAM?",
+        "vocab": "SRAM = Static RAM, DRAM = Dynamic RAM, 特徴 = characteristic",
+        "choices": ["高速だが高価", "低速で安価", "定期的なリフレッシュが必要", "主記憶装置に使われる"],
+        "answer": 0,
+        "explanation": "SRAMはDRAMより高速ですが高価です。"
+    },
+    {
+        "q": "システム障害発生時に業務を継続するための計画は何と呼ばれますか？",
+        "translation": "What is the plan called to continue business during a system failure?",
+        "vocab": "障害 = failure, 継続 = continue, 計画 = plan",
+        "choices": ["BCP", "ERP", "CRM", "SLA"],
+        "answer": 0,
+        "explanation": "BCP（事業継続計画）は障害時に業務を継続するための計画です。"
+    },
+    {
+        "q": "IPv4アドレスのビット数は何ビットですか？",
+        "translation": "How many bits are in an IPv4 address?",
+        "vocab": "ビット数 = number of bits, IPv4アドレス = IPv4 address",
+        "choices": ["32ビット", "64ビット", "128ビット", "16ビット"],
+        "answer": 0,
+        "explanation": "IPv4アドレスは32ビットです。"
+    },
+    {
+        "q": "システムの信頼性を高めるために複数の装置を用意しておく方式は何ですか？",
+        "translation": "What is the method of preparing multiple devices to improve system reliability?",
+        "vocab": "信頼性 = reliability, 複数 = multiple, 装置 = device",
+        "choices": ["冗長化", "仮想化", "分散処理", "最適化"],
+        "answer": 0,
+        "explanation": "冗長化（Redundancy）は信頼性向上のために複数の装置を用意する方式です。"
+    }
+    ,
+    {
+        "q": "RAIDのレベルで、データをミラーリングして可用性を高める構成はどれですか？",
+        "translation": "Which RAID level mirrors data to increase availability?",
+        "vocab": "ミラーリング = mirroring, 可用性 = availability, RAID = RAID",
+        "choices": ["RAID 1", "RAID 0", "RAID 5", "RAID 10"],
+        "answer": 0,
+        "explanation": "RAID 1はミラーリングにより可用性を高めます。"
+    },
+    {
+        "q": "TLS/SSLの主な目的は何ですか？",
+        "translation": "What is the main purpose of TLS/SSL?",
+        "vocab": "暗号化 = encryption, 認証 = authentication, SSL = SSL/TLS",
+        "choices": ["通信の暗号化と認証", "通信の圧縮", "通信経路の短縮", "接続数の増加"],
+        "answer": 0,
+        "explanation": "TLS/SSLは通信を暗号化し、サーバーの認証などを行います。"
+    },
+    {
+        "q": "ハッシュ関数の特徴として正しいものはどれですか？",
+        "translation": "Which is a correct characteristic of a hash function?",
+        "vocab": "ハッシュ関数 = hash function, 一方向 = one-way",
+        "choices": ["入力から固定長の値を生成するが一方向である", "入力を復元できる", "必ず同じ長さの入力を返す", "暗号化の代替で復号できる"],
+        "answer": 0,
+        "explanation": "ハッシュ関数は入力を固定長値に変換し、一方向性で元に戻せないのが特徴です。"
+    },
+    {
+        "q": "RESTful APIでよく使われるHTTPメソッドで、リソースを作成するのはどれですか？",
+        "translation": "In RESTful APIs, which HTTP method is commonly used to create resources?",
+        "vocab": "作成 = create, リソース = resource, HTTPメソッド = HTTP method",
+        "choices": ["POST", "GET", "PUT", "DELETE"],
+        "answer": 0,
+        "explanation": "POSTは新しいリソースを作成するために使われます。"
+    },
+    {
+        "q": "認可のために広く使われるOAuthは主に何を扱いますか？",
+        "translation": "What does OAuth mainly deal with regarding authorization?",
+        "vocab": "認可 = authorization, トークン = token, OAuth = OAuth",
+        "choices": ["アクセスの委譲 (トークン)", "パスワード保管", "ネットワーク暗号化", "IPアドレス割当"],
+        "answer": 0,
+        "explanation": "OAuthはリソース所有者がクライアントにアクセス権を委譲するためのトークンを扱います。"
+    },
+    {
+        "q": "公開鍵暗号方式の特徴はどれですか？",
+        "translation": "What is a feature of public-key cryptography?",
+        "vocab": "公開鍵 = public key, 秘密鍵 = private key, 暗号 = cryptography",
+        "choices": ["公開鍵と秘密鍵のペアを使う", "同じ鍵で暗号化と復号を行う", "鍵を使わない", "一方向のみで復号不可"],
+        "answer": 0,
+        "explanation": "公開鍵暗号では公開鍵と秘密鍵のペアを用いて暗号化と復号を行います。"
+    },
+    {
+        "q": "クロスサイトスクリプティング（XSS）攻撃の目的はどれですか？",
+        "translation": "What is the goal of a Cross-Site Scripting (XSS) attack?",
+        "vocab": "XSS = クロスサイトスクリプティング, 攻撃 = attack",
+        "choices": ["ユーザーのブラウザでスクリプトを実行して情報を盗む", "ネットワークを物理的に破壊する", "サーバーの電源を切る", "通信を高速化する"],
+        "answer": 0,
+        "explanation": "XSSは悪意あるスクリプトを利用者のブラウザで実行させ、情報窃取などを行います。"
+    },
+    {
+        "q": "CSRF攻撃に対する一般的な防御策はどれですか？",
+        "translation": "Which is a common defense against CSRF attacks?",
+        "vocab": "CSRF = Cross-Site Request Forgery, 防御 = defense, トークン = token",
+        "choices": ["リクエストにCSRFトークンを導入する", "全てのGETリクエストを無効にする", "フォームを全て削除する", "Cookieを無効化するだけ"],
+        "answer": 0,
+        "explanation": "CSRFトークンを用いることで正規のリクエストかどうかを検証できます。"
+    },
+    {
+        "q": "スレッド間の排他制御に使われる同期プリミティブはどれですか？",
+        "translation": "Which synchronization primitive is used for mutual exclusion between threads?",
+        "vocab": "排他制御 = mutual exclusion, ミューテックス = mutex, ロック = lock",
+        "choices": ["ミューテックス (mutex)", "セマフォアではない", "イベント", "コールバック"],
+        "answer": 0,
+        "explanation": "ミューテックスは一度にひとつのスレッドだけが共有資源にアクセスできるようにする排他制御手段です。"
+    },
+    {
+        "q": "Dockerのコンテナと仮想マシン（VM）の主な違いは何ですか？",
+        "translation": "What is the main difference between Docker containers and virtual machines (VMs)?",
+        "vocab": "コンテナ = container, 仮想マシン = virtual machine, 軽量 = lightweight",
+        "choices": ["コンテナはOSレベルの仮想化で軽量", "VMは軽量でOSを共有する", "コンテナはハードウェアを仮想化する", "両者は同じ"],
+        "answer": 0,
+        "explanation": "コンテナはホストOSのカーネルを共有するOSレベルの仮想化で、VMより軽量です。"
+    }
+]
